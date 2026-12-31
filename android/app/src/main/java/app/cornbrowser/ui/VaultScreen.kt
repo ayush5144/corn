@@ -167,7 +167,7 @@ private fun CollectionView(c: CornController, id: Long, onBack: () -> Unit) {
             if (items.isEmpty()) Empty("Nothing here yet. Tap the Vault icon in the address bar on any page to save it here.")
             else {
                 items.forEach { ItemRow(c, it) }
-                T("Long-press a link to add it to favourites or delete it.", 12.5.sp, C.Muted, modifier = Modifier.padding(vertical = 14.dp))
+                T("Long-press a link to open it in a group, copy it, add it to favourites or delete it.", 12.5.sp, C.Muted, modifier = Modifier.padding(vertical = 14.dp))
             }
         }
     }

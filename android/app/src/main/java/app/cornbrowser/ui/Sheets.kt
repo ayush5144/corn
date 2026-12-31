@@ -112,15 +112,20 @@ private fun LinkSheet(c: CornController, s: Sheet.Link) {
 /** Every link action, the same in the link menu and in the menu of a picture that is a link. */
 @Composable
 private fun LinkRows(c: CornController, url: String, title: String) {
-    val group = c.tabs.group(c.tabs.current?.groupId)
     Row50(CornIcons.ChevRight, "Open", { c.sheet = null; c.tabs.load(url) })
     Row50(CornIcons.TabNew, "Open in new tab", { c.openLinkInNewTab(url) })
-    // Not in a group yet: this starts one. In a group: adds to it (its name shown on the right).
-    if (group == null) Row50(CornIcons.GroupAdd, "Open in new tab group", { c.openLinkInGroup(url) })
-    else Row50(CornIcons.GroupAdd, "Open in new tab in group", { c.openLinkInGroup(url) }, hint = group.name)
+    OpenInGroupRow(c) { c.openLinkInGroup(url) }
     Row50(CornIcons.VaultAdd, "Save link to Vault", { c.sheet = Sheet.Save(url, title) })
     Row50(CornIcons.Copy, "Copy link", { c.copyLink(url) })
     Row50(CornIcons.Share, "Share link", { c.share(url) })
+}
+
+/** Current tab not in a group yet: this starts one. In a group: adds to it (its name shown on the right). */
+@Composable
+private fun OpenInGroupRow(c: CornController, onOpen: () -> Unit) {
+    val group = c.tabs.group(c.tabs.current?.groupId)
+    if (group == null) Row50(CornIcons.GroupAdd, "Open in new tab group", onOpen)
+    else Row50(CornIcons.GroupAdd, "Open in new tab in group", onOpen, hint = group.name)
 }
 
 @Composable
@@ -220,13 +225,13 @@ private fun ColumnScope.SplitPickSheet(c: CornController) {
 
 @Composable
 private fun EngineSheet(c: CornController) {
-    SheetTitle("Search with", "Just for your next searches. Change the default in Settings.")
+    SheetTitle("Search with", "Corn remembers your choice, even after a Flush.")
     SearchEngines.all.forEach { e ->
         SettingRow(
             e.name,
-            onClick = { c.engineNow = e; c.sheet = null; c.showToast("Searching with ${e.name}") },
+            onClick = { c.settings.engine = e.id; c.sheet = null; c.showToast("Searching with ${e.name}") },
             leading = { EngineBadge(e) },
-            trailing = { if (c.engineNow.id == e.id) CornIcon(CornIcons.Check, tint = C.Accent) },
+            trailing = { if (c.engine.id == e.id) CornIcon(CornIcons.Check, tint = C.Accent) },
         )
     }
 }
@@ -449,13 +454,17 @@ private fun RadioOption(title: String, sub: String, selected: Boolean, onSelect:
     }
 }
 
-/** Long-press on a link in the Vault: add it to (or remove it from) Favourites, or delete it. */
+/** Long-press on a link in the Vault: open it (new tab or Tab Group), copy it, add it to (or remove it from) Favourites, or delete it. */
 @Composable
 private fun VaultItemSheet(c: CornController, s: Sheet.VaultItemMenu) {
     val item = s.item
     // Adding copies the link (address and title) into Favourites, their own list.
     val favorite = remember(c.data.vaultVersion.intValue) { c.data.favorites().firstOrNull { it.url == item.url } }
     SheetTitle(item.title.ifBlank { item.url }, item.url)
+    Row50(CornIcons.TabNew, "Open in new tab", { c.sheet = null; c.openInNewTab(item.url) })
+    OpenInGroupRow(c) { c.openInGroup(item.url) }
+    Row50(CornIcons.Copy, "Copy link", { c.copyLink(item.url) })
+    Spacer(Modifier.height(10.dp))
     if (favorite != null) BigButton("Remove from favourites", { c.removeFavorite(favorite.id) }, icon = CornIcons.StarOff, ghost = true)
     else {
         BigButton("Add to favourites", { c.addFavorite(item.url, item.title) }, icon = CornIcons.Star, ghost = true)

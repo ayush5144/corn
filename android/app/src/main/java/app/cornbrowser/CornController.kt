@@ -29,6 +29,7 @@ import app.cornbrowser.browser.TabManager
 import app.cornbrowser.data.CornData
 import app.cornbrowser.data.CornSettings
 import app.cornbrowser.data.FlushMode
+import app.cornbrowser.data.SearchEngine
 import app.cornbrowser.data.SearchEngines
 import app.cornbrowser.data.Shields
 import app.cornbrowser.data.TabMemory
@@ -59,7 +60,7 @@ sealed interface Sheet {
     data class Save(val url: String, val title: String) : Sheet
     data class Group(val groupId: Int) : Sheet
     data object ConfirmFlush : Sheet
-    /** Long-press on a Vault link: Add to / Remove from favourites, Delete. */
+    /** Long-press on a Vault link: open (new tab or Tab Group), copy, Add to / Remove from favourites, Delete. */
     data class VaultItemMenu(val item: VaultItem) : Sheet
     /** "View all" under the new tab's Favourites row: a bottom drawer with every favourite as tiles (no PIN). */
     data object Favorites : Sheet
@@ -122,8 +123,8 @@ class CornController(private val context: Context) : TabHost {
     var toast by mutableStateOf<ToastMsg?>(null)
         private set
 
-    /** Engine used for the next searches; resets to the default on Flush. */
-    var engineNow by mutableStateOf(SearchEngines.byId(settings.engine))
+    /** The search engine: one saved choice, set from the Search Switcher or Settings. A Flush keeps it. */
+    val engine: SearchEngine get() = SearchEngines.byId(settings.engine)
     var quip by mutableStateOf<String?>(null)
         private set
     /** True while the drain animation plays. */
@@ -281,7 +282,7 @@ class CornController(private val context: Context) : TabHost {
         val text = input.trim()
         if (text.isEmpty()) return
         quip = null
-        tabs.load(SearchEngines.resolve(text, engineNow, settings.safeSearch))
+        tabs.load(SearchEngines.resolve(text, engine, settings.safeSearch))
     }
 
     fun openInNewTab(url: String) {
@@ -380,6 +381,13 @@ class CornController(private val context: Context) : TabHost {
         tabs.open(url, inGroup = true, switchTo = false)
         val g = tabs.group(tabs.current?.groupId)
         showToast("Added to “${g?.name ?: "group"}”. Tap it in the strip.")
+    }
+
+    /** Open a Vault link beside the current tab, in its Tab Group (starting one if needed), and show it. */
+    fun openInGroup(url: String) {
+        sheet = null
+        tabs.open(url, inGroup = true)
+        screen = Screen.Browser
     }
 
     fun copyLink(url: String) {
@@ -507,7 +515,6 @@ class CornController(private val context: Context) : TabHost {
             val line = Flusher.QUIPS.random()
             clearData(ClearChoice.EVERYTHING, quipAfter = line) {
                 vaultUnlocked = false
-                engineNow = SearchEngines.byId(settings.engine)
                 quip = line
             }
         }

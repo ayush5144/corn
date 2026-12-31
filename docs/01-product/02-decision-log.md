@@ -2,7 +2,7 @@
 
 > **For developers and AI Agents-Claude and Codex etc.** This file helps developers understand the code. The code is always the source of truth: if this file and the code disagree, trust the code. This file may be out of date.
 >
-> **Created:** 2026-11-01 · **Last updated:** 2026-11-14, 11:39 IST
+> **Created:** 2026-11-01 · **Last updated:** 2026-12-31, 18:57 IST
 
 Every product question asked and the founder's answer, in order. Settled answers flow into [01-prd.md](01-prd.md). New rounds are appended at the bottom.
 
@@ -438,6 +438,11 @@ Every product question asked and the founder's answer, in order. Settled answers
 - **Question:** a better Flush Button icon while the app is still Corn (not renamed to Flush).
 - **Answer:** option A, a **water swirl**: three arms of water spiralling into a drain, on the yellow pill. It says "flush" without a toilet and works under either name. Replaces the toilet icon everywhere (toolbar, Flush confirmation, Tabs screen, onboarding). A single-line spiral was tried first and read as a snail/hypnosis swirl, so the three-arm vortex was used.
 - **Also answered:** Titanium Browser (jqssun) is a full Chromium fork (Vanadium-based, GPL-2.0), not WebView; its time-range "Delete browsing data" is Chrome's own. Using the Corny mascot in the app proposed.
+
+### Round 27 — The search engine sticks; opening Vault links (2026-12-31)
+- **Search engine (founder):** picking an engine in the search bar must not be undone by a Flush; "the decision should be fixed for the user". The Search Switcher and Settings → Search are now one saved setting. This replaces "just for your next searches, resets to the default on Flush".
+- **Vault links (founder):** a Vault link could only open in a separate new tab. Long-press now also offers **Open in new tab**, **Open in new tab group** (or **Open in new tab in group** when the current tab is in one) and **Copy link**, above favourites and Delete.
+- **Kept as it was:** a plain tap still opens the link in a new tab outside any group.
 
 ### Round 26 — Icon and new-tab polish (2026-11-13)
 - **Vault icon:** the safe keeps its door and hinges and a clear keyhole; the kernel outline around the keyhole is dropped (cluttered at 24 dp). Save (+) and Saved (✓) the same.

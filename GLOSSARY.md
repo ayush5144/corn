@@ -2,7 +2,7 @@
 
 > **For developers and AI Agents-Claude and Codex etc.** This file helps developers understand the code. The code is always the source of truth: if this file and the code disagree, trust the code. This file may be out of date.
 >
-> **Created:** 2026-11-01 · **Last updated:** 2026-11-13, 15:41 IST
+> **Created:** 2026-11-01 · **Last updated:** 2026-12-31, 18:57 IST
 
 Corn is a free, private, "use whenever you want" browser for adults. This glossary fixes the words we use for its product concepts so docs, UI copy and code all mean the same thing.
 
@@ -110,5 +110,5 @@ _Avoid_: Shields, ad block (as a product name)
 ## Search
 
 **Search Switcher**:
-The dropdown inside the search bar that changes the search engine for the current search.
+The dropdown inside the search bar that changes the search engine. The choice is remembered (the same setting as Settings → Search) and survives a Flush.
 _Avoid_: Engine picker, search selector

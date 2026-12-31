@@ -2,7 +2,7 @@
 
 > **For developers and AI Agents-Claude and Codex etc.** This file helps developers understand the code. The code is always the source of truth: if this file and the code disagree, trust the code. This file may be out of date.
 >
-> **Created:** 2026-11-01 · **Last updated:** 2026-11-15, 01:13 IST
+> **Created:** 2026-11-01 · **Last updated:** 2026-12-31, 18:57 IST
 
 Every feature in the Android app today, what it does for the user, and the evidence behind it. Nothing here is planned-only; planned work lives in the [checklist](../03-planning/02-checklist.md).
 
@@ -150,8 +150,12 @@ Every feature in the Android app today, what it does for the user, and the evide
   - *Upgrade:* links that were in the old "Unsorted" Collection moved to no Collection and show in All (verified: the emulator's database upgraded to version 2 and "Unsorted" was removed; unit-tested with tags kept).
   - *Evidence:* save flow fixed earlier (a typed new Collection is used when you tap Save). Seen on the emulator 2026-11-14: the address-bar Vault icon opens "Save to Vault" (title, Collection chips, tags, Save); a saved group appeared as its own Collection. Letter icons use the site's main name (en.wikipedia.org → W, m.youtube.com → Y; `ui/SiteLetter.kt`), fixed 2026-11-14.
 
+- **Open or copy a saved link** ✅
+  - *What:* tap a Vault link to open it in a new tab, outside any group. Long-press for **Open in new tab**, **Open in new tab group** (groups the tab you were on with the link; reads **Open in new tab in group** when that tab is already in one) and **Copy link**.
+  - *Evidence:* emulator 2026-12-31: "Open in new tab group" showed the strip with 2 tabs, "Open in new tab in group" made it 3, "Open in new tab" opened outside the group, and "Copy link" said "Link copied".
+
 - **Delete a saved link** ✅
-  - *What:* long-press a link in a Collection → a sheet with the link, **Add to favourites** (or Remove from favourites) and **Delete** (removed permanently).
+  - *What:* long-press a link in a Collection → the same sheet also has **Add to favourites** (or Remove from favourites) and **Delete** (removed permanently).
   - *Evidence:* emulator 2026-11-13: a test link saved, starred and deleted from that sheet.
 
 - **Vault PIN** ✅
@@ -174,7 +178,7 @@ Every feature in the Android app today, what it does for the user, and the evide
 ## Search and navigation
 
 - **Safe Search switch** 🧪: Settings → Search, off by default. Off adds each engine's "safe search off" parameter (`kp=-2`, `safe=off`, `safesearch=off`, `adlt=off`); on adds the strict one (`kp=1`, `safe=active`, `safesearch=strict`, `adlt=strict`). Startpage has no URL parameter, so its own setting applies. 3 unit tests (13 address checks).
-- **Five search engines with a one-tap switcher** ✅: DuckDuckGo (default), Google, Brave Search, Startpage, Bing, each with its favicon (bundled, never fetched). Seen in the address bar and the engine sheet.
+- **Five search engines with a one-tap switcher** ✅: DuckDuckGo (default), Google, Brave Search, Startpage, Bing, each with its favicon (bundled, never fetched). Seen in the address bar and the engine sheet. The pick is remembered: the switcher and Settings → Search are one setting, kept by a Flush. Verified on the emulator 2026-12-31: Google picked in the address bar was still Google after a Flush and after an app restart (before the fix it went back to DuckDuckGo).
 - **Full address in the address bar** ✅: always shows the page's full URL (e.g. `https://duckduckgo.com/?q=corn+browser`), like Brave.
 - **Address bar top or bottom** ✅: a Settings choice (Settings → Appearance → Address bar: Top / Bottom).
   - *Evidence* (emulator, 2026-11-15): Bottom showed the toast "Address bar moved to the bottom" and put the bar just above the toolbar on a Wikipedia page and on the new tab; Top put it back.

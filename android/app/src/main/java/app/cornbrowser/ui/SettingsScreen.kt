@@ -117,13 +117,13 @@ fun SettingsScreen(c: CornController, onNeedPin: () -> Unit) {
             Label("Search")
             SettingsGroup {
                 SearchEngines.all.forEach { e ->
-                    SettingRow(e.name, onClick = { s.engine = e.id; c.engineNow = e }, leading = { EngineBadge(e) }, trailing = { Radio(s.engine == e.id) })
+                    SettingRow(e.name, onClick = { s.engine = e.id }, leading = { EngineBadge(e) }, trailing = { Radio(s.engine == e.id) })
                 }
             }
             SettingsGroup {
                 ToggleRow("Safe Search", "Ask search engines to filter explicit results. Off by default. Startpage uses its own setting.", s.safeSearch) { s.safeSearch = it }
             }
-            Caption("Default engine. You can switch for one search from the dropdown in the address bar.")
+            Caption("You can also switch from the dropdown in the address bar. Corn remembers your choice, even after a Flush.")
 
             Label("Appearance")
             SettingsGroup {

@@ -160,6 +160,7 @@ class TabManager(private val context: Context, private val host: TabHost) {
             gid = cur.groupId
         }
         val entry = TabEntry(nextTabId++, url, gid)
+        if (!entry.isNewTab) nameGroupAfter(entry) // a link opened beside an empty new tab names their group
         val at = cur?.let { tabs.indexOf(it) + 1 } ?: tabs.size
         tabs.add(at.coerceIn(0, tabs.size), entry)
         if (switchTo) {
@@ -262,10 +263,7 @@ class TabManager(private val context: Context, private val host: TabHost) {
         }
         cur.url = url
         cur.title = url
-        group(cur.groupId)?.takeIf { it.autoNamed }?.let { g ->
-            g.name = siteName(cur)
-            g.autoNamed = false
-        }
+        nameGroupAfter(cur)
         val live = cur.live ?: newLive(cur)
         live.load(url)
         enforceLivePolicy()
@@ -495,6 +493,13 @@ class TabManager(private val context: Context, private val host: TabHost) {
         val cur = o.optInt("current", 0).coerceIn(0, tabs.lastIndex)
         switchTo(tabs[cur].id)
         return true
+    }
+
+    /** A group still on its placeholder name takes this tab's site name. */
+    private fun nameGroupAfter(t: TabEntry) {
+        val g = group(t.groupId)?.takeIf { it.autoNamed } ?: return
+        g.name = siteName(t)
+        g.autoNamed = false
     }
 
     private fun siteName(t: TabEntry): String =

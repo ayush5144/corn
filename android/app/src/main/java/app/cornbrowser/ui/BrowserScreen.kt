@@ -129,7 +129,7 @@ private fun AddressBar(c: CornController, cur: TabEntry) {
     var field by remember { mutableStateOf(TextFieldValue("")) }
     val value = if (editing) field else TextFieldValue(shown)
     val saved = remember(cur.url, c.data.vaultVersion.intValue) { !cur.isNewTab && c.data.isSaved(cur.url) }
-    val e = c.engineNow
+    val e = c.engine
     // Current-page row → Edit: put the address in the box, cursor at the end.
     LaunchedEffect(c.addressPrefill) {
         val p = c.addressPrefill ?: return@LaunchedEffect

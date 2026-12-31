@@ -310,3 +310,8 @@
 - `AGENTS.md`: landing page row (`site/`, Pages workflow, site agent brief).
 - Website changes since the last entry (real screenshots, moving tour, StudyHub joke, Beta wording) are recorded in their commits and the decision log only.
 - `docs/01-product/03-features.md`: Auto-Flush, Black screen in recent apps, App Lock and Address bar top or bottom checked on the emulator (2026-11-15) and marked ✅ with evidence.
+
+## 2026-12-31 — The search engine sticks; opening Vault links
+
+- Code: one saved search engine for the Search Switcher and Settings (`CornController.engine`, replaces `engineNow`), kept by a Flush; Vault link long-press sheet gains Open in new tab, Open in new tab group / in group and Copy link (`ui/Sheets.kt`, `CornController.openInGroup`); a group started from an empty new tab is named after the opened link's site (`TabManager.nameGroupAfter`).
+- Docs: glossary (Search Switcher), PRD (Search, Vault), decision log Round 27, features, checklist.
